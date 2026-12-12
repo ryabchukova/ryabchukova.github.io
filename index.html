@@ -128,7 +128,6 @@ img,video{display:block;max-width:100%}
 .say h2{font:800 clamp(28px,3.6vw,46px)/1.15 var(--display);letter-spacing:-.03em;color:var(--cocoa);max-width:24ch;margin:0 auto;text-wrap:balance}
 
 /* ---------- Тетради-сериалы ---------- */
-const COVER_V = 3; // увеличить, когда меняются обложки, чтобы телефоны не показывали старые
 .shelf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
 .shelf-head h2{font:800 clamp(36px,4.6vw,64px)/1.02 var(--display);letter-spacing:-.035em;color:var(--cocoa)}
 .shelf-head .hand{position:relative;padding-right:60px;rotate:-2deg}
@@ -680,6 +679,7 @@ document.addEventListener('click', e => {
 
 
 /* ---------- Тетради-сериалы ---------- */
+const COVER_V = 3; // увеличить, когда меняются обложки, чтобы телефоны не показывали старые
 const ORDER = ['zakhar', 'retro', 'prosekko', 'mongol', 'ubl', 'short', 'real', 'ads'];
 const TILT = ['-3deg', '2.5deg', '-1.5deg', '3deg', '-2.5deg', '1.5deg', '-2deg', '3deg'];
 const NOTE = { zakhar: 'самый популярный' };
