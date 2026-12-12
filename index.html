@@ -128,6 +128,7 @@ img,video{display:block;max-width:100%}
 .say h2{font:800 clamp(28px,3.6vw,46px)/1.15 var(--display);letter-spacing:-.03em;color:var(--cocoa);max-width:24ch;margin:0 auto;text-wrap:balance}
 
 /* ---------- Тетради-сериалы ---------- */
+const COVER_V = 3; // увеличить, когда меняются обложки, чтобы телефоны не показывали старые
 .shelf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
 .shelf-head h2{font:800 clamp(36px,4.6vw,64px)/1.02 var(--display);letter-spacing:-.035em;color:var(--cocoa)}
 .shelf-head .hand{position:relative;padding-right:60px;rotate:-2deg}
@@ -686,7 +687,7 @@ const viewsOf = s => s.stat ? s.stat.replace(/ просмотров$/, '').repla
 document.getElementById('books').innerHTML = ORDER
   .map(id => series.find(s => s.id === id)).filter(Boolean)
   .map((s, i) => `<button class="book" type="button" data-open="${s.id}" style="--r:${TILT[i]}">
-    <span class="cover"><img src="${u(s.book || s.covers[0])}" alt="" loading="lazy">
+    <span class="cover"><img src="${u(s.book || s.covers[0])}?v=${COVER_V}" alt="" loading="lazy">
       <span class="label"><span><i>название</i><b>${s.title.replace(/^Реклама: /, '')}</b></span><span><i>${s.stat ? 'просмотров' : 'что внутри'}</i><b>${viewsOf(s)}</b></span></span>
     </span>
     ${NOTE[s.id] ? `<span class="hand" style="right:-6px;top:-34px;rotate:4deg">${NOTE[s.id]}</span>` : ''}
