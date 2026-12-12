@@ -97,7 +97,7 @@ img,video{display:block;max-width:100%}
 .hero .info{margin-top:10px;font-size:16px;color:var(--ink-2)}
 
 /* Showreel как предмет на бумаге */
-.reel{position:relative;justify-self:center;width:100%;max-width:560px;margin-top:20px}
+.reel{user-select:none;-webkit-user-select:none;position:relative;justify-self:center;width:100%;max-width:560px;margin-top:20px}
 .reel .obj{
   position:relative;display:block;width:100%;padding:0;cursor:pointer;background:var(--ink);
   border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;rotate:5deg;box-shadow:var(--shadow-card);
@@ -106,7 +106,7 @@ img,video{display:block;max-width:100%}
 .reel .obj:hover,.reel .obj:focus-visible{rotate:2deg;transform:translateY(-4px)}
 .reel video{width:100%;aspect-ratio:16/9;object-fit:cover}
 .reel .play{
-  position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:20px;
+  position:absolute;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:20px;
   background:var(--paper);border:1.5px solid var(--ink);font:700 15px/1 var(--body);color:var(--ink);
 }
 .reel .play .icon{width:13px;height:13px}
@@ -159,6 +159,7 @@ img,video{display:block;max-width:100%}
 
 /* ---------- Обо мне ---------- */
 .about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(56px,8vw,110px)}
+.nw{white-space:nowrap}
 .about h2{font:800 clamp(34px,4.2vw,56px)/1.04 var(--display);letter-spacing:-.035em;color:var(--cocoa)}
 .about p{margin-top:16px;max-width:58ch;font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);text-wrap:pretty}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
@@ -333,7 +334,7 @@ img,video{display:block;max-width:100%}
     <div class="settle">
       <span class="hand">привет, я алёна —</span>
       <h1 id="hero-title"><span class="ln">делаю сериалы,</span> <span class="ln">которые смотрят</span> <span class="ring">миллионы<svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path d="M150 8C70 6 10 24 8 58c-2 34 70 46 150 44 78-2 136-16 134-50C290 20 214 4 120 12"/></svg></span></h1>
-      <p>Придумываю истории и персонажей и делаю из них сериалы с помощью нейросетей. Мои видео набрали <span class="mark">40&nbsp;000&nbsp;000+ просмотров</span>, а <b>«Захар Горожанкин»</b> — 46&nbsp;серий и 22,5&nbsp;млн.</p>
+      <p>Придумываю истории и персонажей и делаю из них сериалы с помощью нейросетей — в разных стилистиках и рисовках. Мои видео набрали <span class="mark">40&nbsp;000&nbsp;000+ просмотров</span>, а <b>«Захар Горожанкин»</b> — 46&nbsp;серий и 22,5&nbsp;млн.</p>
       <div class="actions">
         <a class="btn" href="https://t.me/alenamarkova26" target="_blank" rel="noopener"><svg class="icon"><use href="#i-send"/></svg>написать в telegram</a>
       </div>
@@ -341,11 +342,11 @@ img,video{display:block;max-width:100%}
     </div>
 
     <div class="reel settle" style="--d:.15s">
-      <span class="hand cap">мой showreel, со звуком</span>
+      <span class="hand cap">мой showreel</span>
       <svg class="arrow a1" aria-hidden="true"><use href="#ar-down"/></svg>
-      <button class="obj" type="button" data-reel aria-label="Смотреть showreel на весь экран со звуком">
+      <button class="obj" type="button" data-reel aria-label="Смотреть showreel на весь экран">
         <video src="media/showreel.mp4" poster="media/showreel.poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-        <span class="play"><svg class="icon solid"><use href="#i-play"/></svg>смотреть</span>
+        <span class="play"><svg class="icon solid"><use href="#i-play"/></svg>на весь экран</span>
       </button>
       <span class="label" aria-hidden="true">
         <span><i>название</i><b>showreel</b></span>
@@ -375,8 +376,9 @@ img,video{display:block;max-width:100%}
   <!-- Обо мне -->
   <section class="wrap about" id="about" aria-labelledby="about-title">
     <div>
-      <h2 id="about-title">привет! я алёна рябчукова</h2>
+      <h2 id="about-title">привет!<br><span class="nw">я алёна рябчукова</span></h2>
       <p>Автор вирусных AI-сериалов. Придумываю истории и персонажей и превращаю их в мультсериалы и фильмы с помощью нейросетей. Мне важно, чтобы видео не просто было красивым, а цепляло и вызывало эмоцию.</p>
+      <p>Делаю креативный контент в самых разных стилистиках и рисовках мультфильмов: японская гравюра, американская анимация 50-х, средневековая миниатюра, русская народная роспись, пластилин и кинематографичный реализм.</p>
       <p>Открыта к проектам для брендов, блогеров, музыкантов и малого бизнеса. Беру на себя весь цикл: идея, сценарий, генерация, монтаж, звук.</p>
       <div class="tools" aria-label="Инструменты">
         <span class="pill">Claude</span><span class="pill">Midjourney</span><span class="pill">Nano Banana</span><span class="pill">Sora</span>
